@@ -10,9 +10,9 @@ extern "C" {
         U8, \
         emulator_backend, \
         .p_name = "emulator_backend", \
-        .p_info = "0=SID, 1=AY3, 2=Amiga; restart", \
+        .p_info = "0=SID,1=AY3,2=Amiga,3=SwinSID", \
         .min = 0, \
-        .max = 2, \
+        .max = 3, \
         .step_size = 1, \
         .value = 0, \
     ) \

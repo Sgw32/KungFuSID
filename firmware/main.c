@@ -37,6 +37,7 @@
 #include "amiga_sample_bank.c"
 #include "cartridges/amiga_backend.c"
 #include "cartridges/ay3_backend.c"
+#include "cartridges/swinsid_backend.c"
 #include "cartridges/emulator_backend.c"
 #include "cartridge.c"
 #include "math.h"

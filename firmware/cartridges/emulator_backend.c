@@ -3,6 +3,7 @@
 #include "ay3_backend.h"
 #include "amiga_backend.h"
 #include "amiga_sample_bank.h"
+#include "swinsid_backend.h"
 #include "irq.h"
 #include "xparam_eeprom.h"
 
@@ -11,6 +12,7 @@ enum
     EMULATOR_BACKEND_SID = 0,
     EMULATOR_BACKEND_AY3 = 1,
     EMULATOR_BACKEND_AMIGA = 2,
+    EMULATOR_BACKEND_SWINSID = 3,
 };
 
 static void sid_backend_write(uint8_t address, uint8_t value)
@@ -40,6 +42,12 @@ void emulator_backend_init(void)
         emulator_backend_cycle_handler = ay3_backend_cycle;
         emulator_backend_write_handler = ay3_backend_write;
         emulator_backend_reset_handler = ay3_backend_reset;
+    }
+    else if (kungfusid_parameters.emulator_backend.value == EMULATOR_BACKEND_SWINSID)
+    {
+        emulator_backend_cycle_handler = swinsid_backend_cycle;
+        emulator_backend_write_handler = swinsid_backend_write;
+        emulator_backend_reset_handler = swinsid_backend_reset;
     }
     else
     {
